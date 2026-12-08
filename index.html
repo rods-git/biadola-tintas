@@ -74,12 +74,18 @@ h1,h2,h3{font-family:var(--f-display);font-weight:500;text-wrap:balance}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
 /* product showcase */
-.vitrine{display:flex;gap:16px;align-items:flex-end;height:440px;flex:none}
-.prod{--c:255,77,31;flex:1 1 0;min-width:0;height:340px;display:flex;flex-direction:column;gap:12px;padding:12px 12px 16px;border-radius:32px;border:0;color:#fff;text-align:left;font:inherit;cursor:pointer;
+.carrossel{position:relative;flex:none;--big:339px}
+.vitrine{height:440px;overflow:hidden}
+.trilho{display:flex;gap:16px;align-items:flex-end;height:100%;width:100%;transform:translateX(calc(var(--s,0) * -1 * ((100% - var(--big) - 80px) / 5 + 16px)));transition:transform .6s var(--ease)}
+.seta{position:absolute;bottom:165px;z-index:2;width:48px;height:48px;border:0;border-radius:999px;background:#f2f2f2;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px -4px rgba(15,74,84,.2);transition:transform .35s var(--ease), background .3s}
+.seta svg{width:20px;height:20px}
+.seta:hover{background:#fff;transform:scale(1.06)}
+.seta.ant{left:-36px}.seta.prox{right:-36px}
+.prod{--c:255,77,31;flex:0 0 calc((100% - var(--big) - 80px) / 5);min-width:0;height:340px;display:flex;flex-direction:column;gap:12px;padding:12px 12px 16px;border-radius:32px;border:0;color:#fff;text-align:left;font:inherit;cursor:pointer;
   background:linear-gradient(0deg,rgba(33,14,6,.5),rgba(var(--c),.5));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   transition:flex-basis .6s var(--ease), height .6s var(--ease), background .6s var(--ease), box-shadow .6s var(--ease);animation:rise .9s var(--ease) both}
-.prod:nth-child(1){animation-delay:.25s}.prod:nth-child(2){animation-delay:.3s}.prod:nth-child(3){animation-delay:.35s}.prod:nth-child(4){animation-delay:.4s}.prod:nth-child(5){animation-delay:.45s}.prod:nth-child(6){animation-delay:.5s}
-.prod.on{flex:0 0 339px;height:440px;box-shadow:0 6px 8px rgba(15,74,84,.2)}
+.prod:nth-child(1){animation-delay:.25s}.prod:nth-child(2){animation-delay:.3s}.prod:nth-child(3){animation-delay:.35s}.prod:nth-child(4){animation-delay:.4s}.prod:nth-child(5){animation-delay:.45s}.prod:nth-child(n+6){animation-delay:.5s}
+.prod.on{flex-basis:var(--big);height:440px;box-shadow:0 6px 8px rgba(15,74,84,.2)}
 .prod .shot{flex:1;min-height:0;position:relative;border-radius:24px;overflow:hidden}
 .prod .shot img{position:absolute;inset:6px 0;height:calc(100% - 12px);width:100%;object-fit:contain;object-position:center 70%;transition:transform .6s var(--ease);filter:drop-shadow(0 12px 14px rgba(0,0,0,.28))}
 .prod.on .shot img{transform:translateY(-2px)}
@@ -190,12 +196,15 @@ footer{background:var(--heading);color:var(--on-brand);padding-block:80px 40px;m
   .menu{gap:22px;padding:14px 24px}
   .hero-content{gap:48px}
   .quem,.lechler{gap:48px}
-  .prod.on{flex-basis:280px}
+  .carrossel{--big:280px}
 }
+@media (max-width:1600px){.seta.ant{left:-12px}.seta.prox{right:-12px}}
 @media (max-width:1080px){
   .topbar .menu{display:none}
   .burger{display:grid}
   .hero-content{grid-template-columns:1fr;gap:28px}
+  .seta{display:none}
+  .trilho{transform:none;width:max-content}
   .vitrine{overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);padding-bottom:4px;scrollbar-width:none}
   .vitrine::-webkit-scrollbar{display:none}
   .vitrine{height:368px}
@@ -205,7 +214,6 @@ footer{background:var(--heading);color:var(--on-brand);padding-block:80px 40px;m
   .quem{grid-template-columns:1fr}
   .head{flex-direction:column;align-items:flex-start;gap:20px}
   .cards{grid-template-columns:1fr 1fr}
-  .cards .card:last-child{grid-column:1/-1}
   .lechler{grid-template-columns:1fr}
   .lechler .foto{height:auto;aspect-ratio:16/11}
   .posts{overflow-x:auto;scroll-snap-type:x mandatory;max-width:100%;justify-content:flex-start;scrollbar-width:none;padding-bottom:8px}
@@ -254,6 +262,8 @@ footer{background:var(--heading);color:var(--on-brand);padding-block:80px 40px;m
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.68 3.3 15.7c0 2.24.6 4.43 1.72 6.36L3.2 28.8l6.94-1.8a12.8 12.8 0 0 0 5.9 1.48h.01c7.03 0 12.74-5.69 12.75-12.7A12.66 12.66 0 0 0 16.04 3Zm0 23.27h-.01c-1.9 0-3.77-.5-5.4-1.47l-.39-.23-4.12 1.07 1.1-4-.25-.41a10.5 10.5 0 0 1-1.62-5.54c0-5.83 4.76-10.57 10.6-10.57a10.55 10.55 0 0 1 10.6 10.58c0 5.83-4.76 10.57-10.51 10.57Zm5.8-7.92c-.32-.16-1.88-.92-2.17-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57a9.6 9.6 0 0 1-1.77-2.19c-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.62 0 1.55 1.13 3.04 1.29 3.25.16.21 2.22 3.38 5.37 4.74.75.32 1.34.52 1.8.66.75.24 1.44.2 1.98.12.6-.09 1.88-.77 2.14-1.5.27-.74.27-1.37.19-1.5-.08-.14-.29-.22-.61-.38Z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
 </svg>
@@ -294,18 +304,31 @@ footer{background:var(--heading);color:var(--on-brand);padding-block:80px 40px;m
     <div class="hero-content">
       <h1><span>Tudo de cor</span><span>para você.</span></h1>
       <div class="hero-side">
-        <p class="lead">As maiores marcas de tintas imobiliárias e automotivas, com o atendimento de quem entende do assunto. Acompanhe as novidades no nosso Instagram.</p>
+        <p class="lead">As maiores marcas de tintas automotivas, industriais, para aeronaves, embarcações e decorativas, com o atendimento de quem entende do assunto. Acompanhe as novidades no nosso Instagram.</p>
         <a class="btn" href="https://www.instagram.com/biadolatintas/" target="_blank" rel="noopener">Veja as novidades no Instagram<span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
 
-    <div class="vitrine" id="vitrine" role="tablist" aria-label="Marcas em destaque">
-      <button class="prod on" role="tab" aria-selected="true"><span class="shot"><img src="img/produtos/coral.png" alt="Lata de tinta Coral Renova" width="300" height="400"></span><span class="txt"><b>Coral</b><small>Tinta imobiliária</small></span></button>
-      <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/suvinil.png" alt="Lata de tinta Suvinil" width="300" height="400"></span><span class="txt"><b>Suvinil</b><small>Tinta imobiliária</small></span></button>
-      <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/ppg.png" alt="Lata PPG Cor Pronta" width="300" height="400"></span><span class="txt"><b>PPG</b><small>Repintura automotiva</small></span></button>
-      <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/lechler.png" alt="Lata Lechler" width="300" height="400"></span><span class="txt"><b>Lechler</b><small>Repintura automotiva</small></span></button>
-      <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/sata.png" alt="Pistola de pintura SATA" width="300" height="400"></span><span class="txt"><b>SATA</b><small>Pistola de pintura</small></span></button>
-      <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/3m.png" alt="Discos abrasivos 3M" width="300" height="400"></span><span class="txt"><b>3M</b><small>Abrasivos</small></span></button>
+    <div class="carrossel" id="carrossel">
+      <button class="seta ant" id="setaAnt" aria-label="Produto anterior"><svg><use href="#i-left"/></svg></button>
+      <div class="vitrine" id="vitrine">
+        <div class="trilho" id="trilho" role="tablist" aria-label="Produtos em destaque">
+        <button class="prod on" role="tab" aria-selected="true"><span class="shot"><img src="img/produtos/sata-x-rp.webp" alt="Pistola de pintura SATAjet X RP" width="600" height="800"></span><span class="txt"><b>SATA</b><small>Pistola de pintura</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/sata-x-5500.webp" alt="Pistola de pintura SATAjet X 5500 HVLP" width="600" height="800"></span><span class="txt"><b>SATA</b><small>Pistola de pintura</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/ppg-ec6550.webp" alt="Verniz PPG Envirobase EC6550 com endurecedor" width="600" height="800"></span><span class="txt"><b>PPG</b><small>Verniz automotivo</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/ultrastat-proxl.webp" alt="Pistola ProXL UltraSTAT" width="600" height="800"></span><span class="txt"><b>ULTRASTAT</b><small>Pistola de pintura</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/mirka-dexos-1217.webp" alt="Extrator de pó Mirka DEXOS 1217" width="600" height="800"></span><span class="txt"><b>Mirka</b><small>Extrator de pó</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/mirka-abranet-ace.webp" alt="Caixa de discos de lixa Mirka Abranet Ace" width="600" height="800"></span><span class="txt"><b>Mirka</b><small>Disco lixa</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/mirka-aros-b-150nv.webp" alt="Lixadeira Mirka AROS-B 150NV" width="600" height="800" loading="lazy"></span><span class="txt"><b>Mirka</b><small>Lixadeira</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/mirka-deos-ii.webp" alt="Lixadeira Mirka DEOS II com embalagem" width="600" height="800" loading="lazy"></span><span class="txt"><b>Mirka</b><small>Lixadeira</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/mirka-aros-b-150nv-kit.webp" alt="Duas lixadeiras Mirka AROS-B 150NV" width="1052" height="800" loading="lazy"></span><span class="txt"><b>Mirka</b><small>Lixadeira</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/mirka-arop-b-312.webp" alt="Politriz Mirka AROP-B 312" width="600" height="800" loading="lazy"></span><span class="txt"><b>Mirka</b><small>Politriz</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/iwata-ls-400.webp" alt="Pistola de pintura Anest Iwata LS-400" width="816" height="800" loading="lazy"></span><span class="txt"><b>Anest Iwata</b><small>Pistola de pintura</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/ppg-deltron-d854.webp" alt="Lata de primer PPG Deltron D854" width="924" height="800" loading="lazy"></span><span class="txt"><b>PPG</b><small>Primer</small></span></button>
+        <button class="prod" role="tab" aria-selected="false"><span class="shot"><img src="img/produtos/ppg-envirobase.webp" alt="Frascos de tinta PPG Envirobase" width="752" height="800" loading="lazy"></span><span class="txt"><b>PPG</b><small>Pintura automotiva</small></span></button>
+        </div>
+      </div>
+      <button class="seta prox" id="setaProx" aria-label="Próximo produto"><svg><use href="#i-right"/></svg></button>
     </div>
   </header>
 </div>
@@ -314,10 +337,10 @@ footer{background:var(--heading);color:var(--on-brand);padding-block:80px 40px;m
 <!-- 02 Números -->
 <section class="band numeros" aria-label="Destaques em números">
   <div class="stats rv">
-    <div class="stat"><strong data-count="19" data-suf=" anos">19 anos</strong><span>de mercado em tintas</span></div>
+    <div class="stat"><strong data-count="23" data-suf=" anos">23 anos</strong><span>de mercado em tintas</span></div>
     <div class="stat"><strong data-count="18" data-suf=" marcas">18 marcas</strong><span>líderes no portfólio</span></div>
     <div class="stat"><strong data-count="11.6" data-dec="1" data-suf=" mil">11,6 mil</strong><span>seguidores no Instagram</span></div>
-    <div class="stat"><strong data-count="2" data-suf=" frentes">2 frentes</strong><span>imobiliária e automotiva</span></div>
+    <div class="stat"><strong data-count="5" data-suf=" segmentos">5 segmentos</strong><span>do automotivo ao decorativo</span></div>
   </div>
 </section>
 
@@ -327,8 +350,8 @@ footer{background:var(--heading);color:var(--on-brand);padding-block:80px 40px;m
     <div class="foto rv"><img src="img/foto-selo.webp" alt="Pintor aplicando tinta azul-marinho na parede, com o selo Atendimento personalizado: equipe que orienta na escolha da cor, do produto e da aplicação." width="1100" height="824"></div>
     <div class="stack rv">
       <p class="eyebrow">Quem somos</p>
-      <h2 class="h2">19 anos colorindo os planos dos nossos clientes.</h2>
-      <p class="body">Somos uma empresa que tem orgulho de oferecer a melhor qualidade e tradição na hora de colorir. Com 19 anos de mercado em tintas para ambientes e produtos automotivos, a Biadola se tornou referência em atendimento personalizado e soluções de alta qualidade.</p>
+      <h2 class="h2">23 anos colorindo os planos dos nossos clientes.</h2>
+      <p class="body">Somos uma empresa que tem orgulho de oferecer a melhor qualidade e tradição na hora de colorir. Com 23 anos de mercado em tintas para ambientes e produtos automotivos, a Biadola se tornou referência em atendimento personalizado e soluções de alta qualidade.</p>
       <p class="strong">Sempre escolhemos os melhores fabricantes para garantir excelência em cada detalhe.</p>
     </div>
   </div>
@@ -337,13 +360,16 @@ footer{background:var(--heading);color:var(--on-brand);padding-block:80px 40px;m
 <!-- 04 O que você encontra -->
 <section class="band sec" id="produtos">
   <div class="head rv">
-    <div class="t"><p class="eyebrow">O que você encontra</p><h2 class="h2">Um portfólio completo, do quarto à funilaria.</h2></div>
-    <p class="body">Tintas, revestimentos e tudo o que o pintor e o funileiro precisam, com as marcas que são referência no mercado.</p>
+    <div class="t"><p class="eyebrow">O que você encontra</p><h2 class="h2">Um portfólio completo, da funilaria à sua casa.</h2></div>
+    <p class="body">Tintas e revestimentos para automotivo, indústria, aeronaves, embarcações e decoração, com as marcas que são referência no mercado.</p>
   </div>
   <div class="cards">
-    <article class="card rv"><img src="img/card-imobiliarias.jpg" alt=""><span class="tag">Ambientes</span><div><h3>Tintas imobiliárias</h3><p>Para paredes, fachadas, madeiras e metais, nas cores que você imaginar.</p></div></article>
-    <article class="card rv"><img src="img/card-especiais.jpg" alt=""><span class="tag">Especiais</span><div><h3>Revestimentos especiais</h3><p>Texturas, efeitos e acabamentos para projetos que pedem mais personalidade.</p></div></article>
-    <article class="card rv"><img src="img/card-automotiva.jpg" alt=""><span class="tag">Automotivo</span><div><h3>Repintura automotiva</h3><p>Tintas, massas, abrasivos e pistolas profissionais das marcas que as melhores funilarias usam.</p></div></article>
+    <article class="card rv"><img src="img/card-automotiva.jpg" alt="" loading="lazy"><span class="tag">Automotivo</span><div><h3>Repintura automotiva</h3><p>Tintas, massas, abrasivos e pistolas profissionais das marcas que as melhores funilarias usam.</p></div></article>
+    <article class="card rv"><img src="img/card-industria.jpg" alt="" loading="lazy"><span class="tag">Indústria</span><div><h3>Pintura industrial</h3><p>Tintas e revestimentos de alta resistência para máquinas, estruturas metálicas e equipamentos.</p></div></article>
+    <article class="card rv"><img src="img/card-aeronaves.jpg" alt="" loading="lazy"><span class="tag">Aeronaves</span><div><h3>Pintura de aeronaves</h3><p>Primers, tintas e vernizes para o acabamento e a proteção de aeronaves.</p></div></article>
+    <article class="card rv"><img src="img/card-embarcacoes.jpg" alt="" loading="lazy"><span class="tag">Embarcações</span><div><h3>Pintura de embarcações</h3><p>Tintas e vernizes para cascos, conveses e estruturas expostas à água e ao sol.</p></div></article>
+    <article class="card rv"><img src="img/card-imobiliarias.jpg" alt="" loading="lazy"><span class="tag">Decorativo</span><div><h3>Tintas imobiliárias</h3><p>Para paredes, fachadas, madeiras e metais, nas cores que você imaginar.</p></div></article>
+    <article class="card rv"><img src="img/card-especiais.jpg" alt="" loading="lazy"><span class="tag">Decorativo</span><div><h3>Revestimentos especiais</h3><p>Texturas, efeitos e acabamentos para projetos que pedem mais personalidade.</p></div></article>
   </div>
 </section>
 
@@ -419,7 +445,7 @@ footer{background:var(--heading);color:var(--on-brand);padding-block:80px 40px;m
   <div class="cols">
     <div>
       <img src="img/logo-biadola.png" alt="Biadola Tintas" width="191" height="48" style="height:48px;width:auto">
-      <p>Qualidade e tradição na hora de colorir.<br>Tintas decorativas e automotivas há 19 anos.</p>
+      <p>Qualidade e tradição na hora de colorir.<br>Tintas automotivas, industriais, para aeronaves, embarcações e decorativas há 23 anos.</p>
       <div class="redes">
         <a href="https://www.instagram.com/biadolatintas/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
         <a href="#contato" aria-label="WhatsApp (número a confirmar)"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg></a>
@@ -455,31 +481,40 @@ footer{background:var(--heading);color:var(--on-brand);padding-block:80px 40px;m
   var bg = document.getElementById('heroBg');
   if(reduce){ try{ bg.pause(); bg.removeAttribute('autoplay'); }catch(e){} }
   else { var pl = bg.play && bg.play(); if(pl && pl.catch) pl.catch(function(){}); }
+  /* Product carousel: the active card is larger and leads the visible row (desktop);
+     on narrow screens the row scrolls natively. Auto-advances every 4 s. */
   var prods = Array.prototype.slice.call(document.querySelectorAll('.prod'));
-  var vit = document.getElementById('vitrine');
-  function activate(p, scroll){
-    prods.forEach(function(x){ var on = x===p; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
-    if(scroll && vit.scrollWidth > vit.clientWidth + 4){
+  var vit = document.getElementById('vitrine'), trilho = document.getElementById('trilho');
+  var mq = window.matchMedia('(max-width:1080px)'), hov = window.matchMedia('(hover:hover)');
+  var VISIBLE = 6, cur = 0;
+  function activate(i, move){
+    cur = (i + prods.length) % prods.length;
+    prods.forEach(function(x, k){ var on = k===cur; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+    if(!move) return;
+    if(mq.matches){
+      var p = prods[cur];
       vit.scrollTo({left: p.offsetLeft - (vit.clientWidth - p.offsetWidth)/2, behavior: reduce?'auto':'smooth'});
+    } else {
+      trilho.style.setProperty('--s', Math.min(cur, prods.length - VISIBLE));
     }
   }
-  /* Featured product rotates every 4 s; hovering or tapping picks one and restarts the count */
   var timer = null, paused = false;
   function next(){
     if(paused || document.hidden) return;
     if(document.getElementById('hero').getBoundingClientRect().bottom < 0) return;
-    var i = (prods.findIndex(function(x){return x.classList.contains('on')}) + 1) % prods.length;
-    activate(prods[i], !window.matchMedia('(hover:hover)').matches);
+    activate(cur + 1, true);
   }
   function restart(){ if(reduce) return; clearInterval(timer); timer = setInterval(next, 4000); }
-  prods.forEach(function(p){
-    p.addEventListener('mouseenter', function(){ if(window.matchMedia('(hover:hover)').matches){ activate(p); } });
-    p.addEventListener('focus', function(){ activate(p); });
-    p.addEventListener('click', function(){ activate(p, true); restart(); });
+  prods.forEach(function(p, k){
+    p.addEventListener('mouseenter', function(){ if(hov.matches && !mq.matches) activate(k, false); });
+    p.addEventListener('focus', function(){ activate(k, mq.matches); });
+    p.addEventListener('click', function(){ activate(k, true); restart(); });
   });
-  vit.addEventListener('mouseenter', function(){ if(window.matchMedia('(hover:hover)').matches) paused = true; });
+  document.getElementById('setaAnt').addEventListener('click', function(){ activate(cur - 1, true); restart(); });
+  document.getElementById('setaProx').addEventListener('click', function(){ activate(cur + 1, true); restart(); });
+  vit.addEventListener('mouseenter', function(){ if(hov.matches) paused = true; });
   vit.addEventListener('mouseleave', function(){ paused = false; restart(); });
-  activate(prods[0]);
+  activate(0, false);
   restart();
 
   /* Mobile menu */
